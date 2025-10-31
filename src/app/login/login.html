@@ -1,0 +1,35 @@
+<div class="login-bg"></div>
+
+<div class="login-container">
+  <h2>Login</h2>
+
+  <form (ngSubmit)="login()">
+    <div class="form-group">
+      <label>Username:</label>
+      <input type="text" [(ngModel)]="username" name="username" placeholder="Enter Username" required />
+    </div>
+
+    <div class="form-group password-group">
+      <label>Password:</label>
+      <div class="password-wrapper">
+        <input
+          [type]="showPassword ? 'text' : 'password'"
+          [(ngModel)]="password"
+          name="password"
+          placeholder="Enter Password"
+          required
+        />
+        <i
+          class="toggle-password"
+          (click)="togglePassword()"
+          [class]="showPassword ? 'fa fa-eye-slash' : 'fa fa-eye'"
+          aria-hidden="true"
+        ></i>
+      </div>
+    </div>
+
+    <button type="submit">Login</button>
+
+    <p class="error" *ngIf="errorMessage">{{ errorMessage }}</p>
+  </form>
+</div>
